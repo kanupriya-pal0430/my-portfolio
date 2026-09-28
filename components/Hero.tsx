@@ -1,7 +1,7 @@
 "use client";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useRef } from "react";
-import { ArrowDownRight, Linkedin, Mail, MapPin } from "lucide-react";
+import { ArrowDownRight, Download, Linkedin, Mail, MapPin } from "lucide-react";
 
 // ── Background Particle Canvas ───────────────────────────────────────
 function ParticleCanvas() {
@@ -228,7 +228,7 @@ function SWEGeometry() {
         color: "#C9A84C",
         r: 3.4,
         speed: -0.25,
-        labels: ["AWS", "Docker", "CI/CD", "GraphQL", "SSR"],
+        labels: ["AWS", "Docker", "CI/CD", "GraphQL", "SSR", "LLM APIs", "RAG"],
       },
     ];
 
@@ -522,15 +522,15 @@ export default function Hero() {
               variants={fadeUp}
               className="font-mono text-[11px] md:text-[12px] text-muted tracking-[0.3em] uppercase mb-8"
             >
-              Senior Software Engineer — React.js · Next.js · TypeScript
+              Senior Frontend Engineer — React.js · Next.js · TypeScript · AI Integration
             </motion.p>
 
             <motion.p
               variants={fadeUp}
               className="max-w-lg font-body text-base md:text-base text-paper/55 leading-relaxed mb-4"
             >
-             I architect scalable, high-performance frontend systems with a strong focus on accessibility and user experience. 
-             Over 5+ years, I’ve driven 35–40% performance gains, built microfrontend ecosystems, and developed robust design systems for SaaS products — working seamlessly with remote teams.Frontend Developer based in India, available for remote opportunities worldwide.
+             I architect scalable, high-performance frontend systems with a strong focus on accessibility and user experience.
+             Over 5+ years, I’ve driven 35–40% performance gains, built microfrontend ecosystems, and developed robust design systems for SaaS products — and I now build AI-powered interfaces: LLM API integration, streaming chat UIs and RAG-based search. Based in India, available for remote opportunities worldwide.
             </motion.p>
 
             <motion.div
@@ -553,6 +553,7 @@ export default function Hero() {
               >
                 Get In Touch
               </a>
+             
             </motion.div>
 
             <motion.div
@@ -618,7 +619,7 @@ export default function Hero() {
                   </svg>
                 </a>
                 <a
-                  href="mailto:kanupriyapal031996@gmail.com"
+                  href="mailto:palkanupriya78@gmail.com"
                   className="text-paper/50 hover:text-accent transition-colors"
                 >
                   <Mail size={18} />

@@ -3,98 +3,112 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 
-const projects = [
+// NOTE: fill `href` with the GitHub / live URL of each project. Cards without an href show no link.
+const projects: {
+  number: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  tech: string[];
+  accent: string;
+  stat: string;
+  href?: string;
+}[] = [
   {
     number: "01",
+    title: "AI Knowledge Assistant",
+    subtitle: "🤖 AI · RAG-Powered Chat & Search",
+    description:
+      "Production-style AI chat and contextual search with token-by-token streaming across OpenAI, Claude and Gemini. RAG pipeline (chunking with overlap, batched embeddings, cosine-similarity search) exposed as a Zod-validated retrieval tool, with citations and a strict 'not in knowledge base' fallback instead of guessing.",
+    tech: ["Next.js", "TypeScript", "Vercel AI SDK", "RAG", "Streaming", "Zod"],
+    accent: "#E8572A",
+    stat: "Grounded answers",
+    href: "",
+  },
+  {
+    number: "02",
+    title: "AI Tools Assistant",
+    subtitle: "🛠 AI · Function Calling & Streaming",
+    description:
+      "Streaming assistant that invokes live tools (weather, currency, calculator) mid-response with multi-step chaining of up to 5 tool calls per turn. Zod-validated tool inputs, live tool-call state cards, Stop/Retry controls, and a provider-agnostic setup — switch Gemini, Claude or OpenAI with one env var.",
+    tech: ["Next.js", "TypeScript", "Vercel AI SDK", "Function Calling", "Zod"],
+    accent: "#C9A84C",
+    stat: "3 LLM providers",
+    href: "",
+  },
+  {
+    number: "03",
     title: "Reach plc Storefront",
     subtitle: "🇬🇧 UK · Multi-Brand News & Subscription Platform",
     description:
-      "Built scalable subscription storefronts across 12+ UK news brands using reusable global templates, responsive UI patterns and publication-specific configurations.",
-    tech: [
-      "React.js",
-      "JavaScript",
-      "HTML5",
-      "CSS3",
-      "Micro Frontends",
-      "Responsive Design",
-    ],
-    accent: "#E8572A",
+      "Built scalable subscription storefronts on Piano across 12+ UK news brands using reusable global templates, responsive UI patterns and publication-specific configurations.",
+    tech: ["React.js", "JavaScript", "HTML5", "CSS3", "Piano", "Responsive Design"],
+    accent: "#6C5CE7",
     stat: "12+ publications",
   },
-
   {
-    number: "02",
+    number: "04",
+    title: "Teachmint — Education ERP",
+    subtitle: "🇮🇳 India · EdTech ERP Platform",
+    description:
+      "Built and shipped core ERP modules — Student & Teacher Management, Fee Management & Payments, and Attendance & Reports dashboards — inside a microfrontend system with role-based access, used by 1000+ schools across India.",
+    tech: ["React.js", "TypeScript", "Next.js", "Microfrontend", "Redux Toolkit"],
+    accent: "#4CAF50",
+    stat: "1000+ schools",
+  },
+  {
+    number: "05",
     title: "Quick-Sale",
     subtitle: "🇬🇧 UK · E-Commerce Platform",
     description:
-      "Built a modular e-commerce frontend with 30+ reusable components, multilingual i18n support, WCAG accessibility and advanced product filtering.",
+      "Built a modular e-commerce frontend with 30+ reusable components, multilingual i18n support, WCAG 2.1 AA accessibility and advanced product search, filtering and sorting.",
     tech: ["React.js", "TypeScript", "i18n", "WCAG 2.1", "REST API"],
-    accent: "#C9A84C",
+    accent: "#FF6B6B",
     stat: "30+ components",
   },
-
   {
-    number: "03",
+    number: "06",
     title: "Only-Jewels",
     subtitle: "🌍 Global · Luxury Jewellery E-Commerce",
     description:
-      "Developed a full-stack MERN commerce platform with SSR, code splitting, lazy loading and responsive UI architecture for faster cross-device performance.",
+      "Developed a full-stack MERN commerce platform with SSR, code splitting, lazy loading and responsive UI architecture — cutting initial bundle size by 40%+ for faster cross-device performance.",
     tech: ["React.js", "Node.js", "MongoDB", "Webpack", "SSR"],
-    accent: "#6C5CE7",
-    stat: "40% faster load",
+    accent: "#0984E3",
+    stat: "40% smaller bundle",
   },
-
   {
-    number: "04",
-    title: "Teachmint",
-    subtitle: "🇮🇳 India · EdTech & Learning Platform",
-    description:
-      "Built scalable teacher dashboard and LMS modules with role-based access, real-time class management and optimized application state.",
-    tech: ["React.js", "Redux Toolkit", "WebSockets", "REST API"],
-    accent: "#4CAF50",
-    stat: "High concurrency",
-  },
-
-  {
-    number: "05",
+    number: "07",
     title: "Healthcare Admin Panel",
     subtitle: "🇺🇸 USA · Healthcare Management Platform",
     description:
       "Developed an enterprise healthcare dashboard with secure APIs, role-based permissions and optimized data tables for large operational datasets.",
     tech: ["React.js", "TypeScript", "GraphQL", "Material UI"],
-    accent: "#FF6B6B",
+    accent: "#E17055",
     stat: "Enterprise scale",
   },
-
   {
-    number: "06",
+    number: "08",
     title: "Microfrontend Platform",
     subtitle: "🌐 Enterprise · Modular Frontend Architecture",
     description:
       "Designed a modular microfrontend architecture enabling independent deployments, shared UI foundations and reduced cross-team release dependencies.",
-    tech: [
-      "React.js",
-      "Microfrontends",
-      "Webpack Module Federation",
-      "Shared State",
-    ],
-    accent: "#0984E3",
-    stat: "Independent deploys",
+    tech: ["React.js", "Microfrontends", "Webpack Module Federation", "Shared State"],
+    accent: "#00CEC9",
+    stat: "4+ teams, independent deploys",
   },
-
   {
-    number: "07",
+    number: "09",
     title: "Frontend Performance Suite",
     subtitle: "⚡ Frontend · Core Web Vitals Optimisation",
     description:
       "Improved React performance using code splitting, lazy loading, memoization and bundle analysis to reduce load times and improve Core Web Vitals.",
     tech: ["React.js", "Web Vitals", "Webpack", "Lighthouse"],
     accent: "#00B894",
-    stat: "50% faster load",
+    stat: "35–40% faster load",
   },
 ];
 
-function ProjectCard({ proj, index }: { proj: (typeof projects)[0]; index: number }) {
+function ProjectCard({ proj, index }: { proj: (typeof projects)[number]; index: number }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
@@ -104,7 +118,7 @@ function ProjectCard({ proj, index }: { proj: (typeof projects)[0]; index: numbe
       initial={{ opacity: 0, y: 50 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.9, delay: index * 0.15, ease: [0.23, 1, 0.32, 1] }}
-      className="group relative border border-white/6 rounded-2xl p-8 bg-surface/20 hover:bg-surface/50 hover:border-white/10 transition-all duration-500 overflow-hidden cursor-pointer"
+      className="group relative border border-white/6 rounded-2xl p-8 bg-surface/20 hover:bg-surface/50 hover:border-white/10 transition-all duration-500 overflow-hidden"
     >
       {/* Hover gradient */}
       <div
@@ -130,9 +144,21 @@ function ProjectCard({ proj, index }: { proj: (typeof projects)[0]; index: numbe
             >
               {proj.stat}
             </span>
-            <div className="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center group-hover:border-white/30 transition-colors">
-              <ArrowUpRight size={14} className="text-muted group-hover:text-paper transition-colors" />
-            </div>
+            {proj.href ? (
+              <a
+                href={proj.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${proj.title} on GitHub`}
+                className="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center hover:border-white/40 transition-colors"
+              >
+                <ArrowUpRight size={14} className="text-muted group-hover:text-paper transition-colors" />
+              </a>
+            ) : (
+              <div className="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center">
+                <ArrowUpRight size={14} className="text-muted/50" />
+              </div>
+            )}
           </div>
         </div>
 

@@ -1,12 +1,12 @@
 "use client";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { Mail, Linkedin, Phone } from "lucide-react";
+import { Mail, Linkedin, Phone, Download } from "lucide-react";
 
 const contacts = [
   { icon: Mail, label: "Email", value: "palkanupriya78@gmail.com", href: "mailto:palkanupriya78@gmail.com" },
   { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/kanupriya-pal", href: "https://linkedin.com/in/kanupriya-pal" },
-  { icon: Phone, label: "Phone", value: "+91 9770478602, +91 9244096046", href: "tel:+919770478602" },
+  { icon: Phone, label: "Phone", value: "+91 9770478602", href: "tel:+919770478602" },
 ];
 
 export default function Contact() {
@@ -72,17 +72,31 @@ export default function Contact() {
           ))}
         </div>
 
-        <motion.a
-          href="mailto:kanupriyapal031996@gmail.com"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="group inline-flex items-center gap-3 bg-accent hover:bg-accent/90 text-paper font-mono text-sm tracking-widest uppercase px-10 py-5 rounded-full transition-all duration-300 hover:shadow-[0_0_60px_rgba(232,87,42,0.35)]"
-        >
-          Send Me a Message
-          <Mail size={16} className="group-hover:rotate-12 transition-transform duration-300" />
-        </motion.a>
+        <div className="flex flex-wrap items-center gap-4">
+          <motion.a
+            href="mailto:palkanupriya78@gmail.com"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="group inline-flex items-center gap-3 bg-accent hover:bg-accent/90 text-paper font-mono text-sm tracking-widest uppercase px-10 py-5 rounded-full transition-all duration-300 hover:shadow-[0_0_60px_rgba(232,87,42,0.35)]"
+          >
+            Send Me a Message
+            <Mail size={16} className="group-hover:rotate-12 transition-transform duration-300" />
+          </motion.a>
+          <motion.a
+            href="/Kanupriya_Pal_5yrs_Frontend_Engineer_Resume.pdf"
+            download
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.5 }}
+            className="inline-flex items-center gap-3 border border-accent/40 hover:border-accent text-accent font-mono text-sm tracking-widest uppercase px-10 py-5 rounded-full transition-all duration-300"
+          >
+            Download Resume
+            <Download size={16} />
+          </motion.a>
+        </div>
       </div>
     </section>
   );

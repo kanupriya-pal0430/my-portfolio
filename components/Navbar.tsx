@@ -47,7 +47,7 @@ export default function Navbar() {
         </div>
 
         <a
-          href="mailto:kanupriyapal031996@gmail.com"
+          href="mailto:palkanupriya78@gmail.com"
           className="magnetic-btn hidden md:inline-flex items-center gap-2 px-5 py-2.5 border border-accent/60 hover:border-accent hover:bg-accent/10 rounded-full font-mono text-[12px] text-accent tracking-wider uppercase transition-all duration-300"
         >
           Hire Me

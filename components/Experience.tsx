@@ -6,20 +6,22 @@ import { useRef, type ReactNode } from "react";
 
 const experiences = [
   {
-    role: "Frontend Engineer",
-    company: "Millipixel Interactive LLP",
+    role: "Senior Frontend Engineer",
+    level: "Contract",
+    company: "MilliPixels Interactive LLP",
     client: "Reach plc — UK News & Media",
-    period: "Apr 2026 — Sep 2026",
+    period: "Apr 2026 — Present",
     type: "Remote",
 
     highlights: [
-      "Delivered scalable frontend experiences for Reach plc, one of the UK's largest commercial news publishers, supporting 12+ high-traffic regional and national publication brands",
-      "Built and enhanced reusable React.js, JavaScript, HTML & CSS components and global storefront templates, enabling consistent experiences across multiple publication websites",
+      "Delivered scalable digital subscription storefront experiences on Piano for Reach plc, one of the UK's largest commercial news publishers, supporting 12+ high-traffic regional and national publication brands",
+      "Built and enhanced reusable React.js, JavaScript, HTML & CSS components and global storefront templates (Piano template/configuration logic), enabling consistent experiences across multiple publication websites",
       "Worked across major UK news brands including Manchester Evening News, Daily Star, Daily Record, Glasgow Live, Edinburgh Live, North Wales Live, Hull Live, Coventry Live, Nottinghamshire Live, Chronicle Live, BirminghamLive and Stoke-on-Trent Live",
       "Developed responsive, cross-device subscription and storefront experiences across mobile, tablet and desktop while maintaining publication-specific branding and business requirements",
       "Designed reusable global-template solutions that allowed shared frontend enhancements to scale across multiple publications while safely supporting brand-specific customisations",
       "Implemented subscription journeys, CTA experiences, app-download sections, modal interactions and dynamic UI behaviour for customer-facing production platforms",
-      "Collaborated closely with product, design, QA and engineering teams throughout development, pre-production validation and production releases",
+      "Managed frontend changes across Sandbox, Dev, QA, Pre-Prod and Production environments, collaborating with product, QA, design and engineering teams to minimize regressions",
+      "Implemented device- and configuration-driven behaviour — conditional App Store / Google Play content, responsive layouts and publication-specific feature flags",
       "Improved maintainability and delivery efficiency by consolidating repeated publication-specific UI patterns into reusable components and shared frontend logic",
       "Delivered production-ready frontend changes with strong focus on responsive design, accessibility, cross-browser compatibility and pixel-accurate implementation",
     ],
@@ -33,6 +35,7 @@ const experiences = [
       "REST APIs",
       "Git",
       "Micro Frontends",
+      "Piano",
     ],
   },
 
@@ -40,18 +43,18 @@ const experiences = [
     role: "Senior Frontend Engineer",
     level: "SDE III",
     company: "Infosol Technosol",
-    period: "Apr 2025 — Present",
-    type: "USA Remote",
+    period: "Apr 2025 — Mar 2026",
+    type: "USA Remote · Contract",
 
     highlights: [
       "Led end-to-end frontend delivery across 3+ production releases — 25% faster turnaround",
       "Architected 25+ reusable React.js + TypeScript UI components, cutting dev effort by 20%",
-      "Integrated React frontends with Node.js REST APIs with resilient error boundaries",
+      "Integrated React frontends with Node.js REST APIs with resilient error boundaries and scalable data-fetching patterns, reducing runtime failures in production",
       "Daily async collaboration with US-based PMs via Slack, Notion & Loom (EST overlap)",
       "Mentored 5 engineers, elevated PR quality & reduced production bug rate",
     ],
 
-    tech: ["React.js", "TypeScript", "Node.js", "GitHub Copilot"],
+    tech: ["React.js", "TypeScript", "Node.js", "Design System", "GitHub Copilot"],
   },
 
   {
@@ -76,8 +79,8 @@ const experiences = [
     role: "Frontend Engineer",
     level: "SDE I",
     company: "Cyber Impulse Software",
-    period: "Aug 2020 — Jan 2024",
-    type: "Bengaluru, India",
+    period: "Aug 2021 — Jan 2024",
+    type: "Indore, India",
 
     highlights: [
       "Reduced page load time by 40% through frontend performance optimization",
@@ -96,6 +99,7 @@ type ExperienceItem = (typeof experiences)[number];
 const boldKeywords = [
   // Millipixel
   "Reach plc",
+  "Piano",
   "12+ high-traffic regional and national publication brands",
   "React.js, JavaScript, HTML & CSS",
   "global storefront templates",
@@ -323,21 +327,31 @@ export default function Experience() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="mt-16 p-6 border border-white/6 rounded-2xl bg-surface/20 flex flex-wrap items-center justify-between gap-4"
+          className="mt-16 p-6 border border-white/6 rounded-2xl bg-surface/20"
         >
-          <div>
-            <span className="font-mono text-[11px] text-accent tracking-widest uppercase mb-1 block">
-              Education
-            </span>
-
-            <p className="font-display text-2xl text-paper font-light">
-              Master of Computer Applications (MCA)
-            </p>
-          </div>
-
-          <span className="font-mono text-[13px] text-gold/70 bg-gold/5 border border-gold/15 px-4 py-2 rounded-full">
-            CGPA: 8.6 / 10
+          <span className="font-mono text-[11px] text-accent tracking-widest uppercase mb-4 block">
+            Education
           </span>
+
+          {[
+            { degree: "Master of Computer Applications (MCA)", school: "Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV)", year: "2021", cgpa: "8.8" },
+            { degree: "Bachelor of Computer Applications (BCA)", school: "Medicaps University", year: "2019", cgpa: "8.56" },
+          ].map((e) => (
+            <div
+              key={e.degree}
+              className="flex flex-wrap items-center justify-between gap-4 py-3 border-t border-white/5 first:border-t-0 first:pt-0"
+            >
+              <div>
+                <p className="font-display text-2xl text-paper font-light">{e.degree}</p>
+                <p className="font-mono text-[12px] text-muted mt-1">
+                  {e.school} · {e.year}
+                </p>
+              </div>
+              <span className="font-mono text-[13px] text-gold/70 bg-gold/5 border border-gold/15 px-4 py-2 rounded-full">
+                CGPA: {e.cgpa} / 10
+              </span>
+            </div>
+          ))}
         </motion.div>
       </div>
     </section>
