@@ -8,9 +8,9 @@ const experiences = [
   {
     role: "Senior Frontend Engineer",
     level: "Contract",
-    company: "MilliPixels Interactive LLP",
+    company: "Infosol Technosol",
     client: "Reach plc — UK News & Media",
-    period: "Apr 2026 — Present",
+    period: "Apr 2025 — Sep 2026",
     type: "Remote",
 
     highlights: [
@@ -24,6 +24,11 @@ const experiences = [
       "Implemented device- and configuration-driven behaviour — conditional App Store / Google Play content, responsive layouts and publication-specific feature flags",
       "Improved maintainability and delivery efficiency by consolidating repeated publication-specific UI patterns into reusable components and shared frontend logic",
       "Delivered production-ready frontend changes with strong focus on responsive design, accessibility, cross-browser compatibility and pixel-accurate implementation",
+      "Led end-to-end frontend delivery across 3+ production releases — 25% faster turnaround",
+      "Architected 25+ reusable React.js + TypeScript UI components, cutting dev effort by 20%",
+      "Integrated React frontends with Node.js REST APIs with resilient error boundaries and scalable data-fetching patterns, reducing runtime failures in production",
+      "Daily async collaboration with US-based PMs via Slack, Notion & Loom (EST overlap)",
+      "Mentored 5 engineers, elevated PR quality & reduced production bug rate",
     ],
 
     tech: [
@@ -38,25 +43,6 @@ const experiences = [
       "Piano",
     ],
   },
-
-  {
-    role: "Senior Frontend Engineer",
-    level: "SDE III",
-    company: "Infosol Technosol",
-    period: "Apr 2025 — Mar 2026",
-    type: "USA Remote · Contract",
-
-    highlights: [
-      "Led end-to-end frontend delivery across 3+ production releases — 25% faster turnaround",
-      "Architected 25+ reusable React.js + TypeScript UI components, cutting dev effort by 20%",
-      "Integrated React frontends with Node.js REST APIs with resilient error boundaries and scalable data-fetching patterns, reducing runtime failures in production",
-      "Daily async collaboration with US-based PMs via Slack, Notion & Loom (EST overlap)",
-      "Mentored 5 engineers, elevated PR quality & reduced production bug rate",
-    ],
-
-    tech: ["React.js", "TypeScript", "Node.js", "Design System", "GitHub Copilot"],
-  },
-
   {
     role: "Frontend Engineer",
     level: "SDE II",
