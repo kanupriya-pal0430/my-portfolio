@@ -85,7 +85,7 @@ export default function Contact() {
             <Mail size={16} className="group-hover:rotate-12 transition-transform duration-300" />
           </motion.a>
           <motion.a
-            href="/Kanupriya_Pal_5yrs_Frontend_Engineer_Resume.pdf"
+            href="/Kanupriya_Pal_Frontend_AI_Engineer.pdf"
             download
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
