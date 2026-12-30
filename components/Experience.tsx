@@ -320,7 +320,7 @@ export default function Experience() {
           </span>
 
           {[
-            { degree: "Master of Computer Applications (MCA)", school: "Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV)", year: "2021", cgpa: "8.8" },
+            { degree: "Master of Computer Applications (MCA)", school: "Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV)", year: "2021", cgpa: "8.76" },
             { degree: "Bachelor of Computer Applications (BCA)", school: "Medicaps University", year: "2019", cgpa: "8.56" },
           ].map((e) => (
             <div

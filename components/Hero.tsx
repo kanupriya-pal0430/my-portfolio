@@ -478,7 +478,7 @@ export default function Hero() {
   const opacity = useTransform(scrollY, [0, 400], [1, 0]);
 
   return (
-    <section className="relative min-h-screen flex flex-col justify-center overflow-hidden px-4 sm:px-6 md:px-10">
+    <section className="relative min-h-screen flex flex-col justify-center overflow-hidden px-4 sm:px-6 md:px-10 pt-28 pb-24 lg:py-0">
       <ParticleCanvas />
       <motion.div style={{ y, opacity }} className="relative z-10 w-full">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-0">
@@ -522,7 +522,7 @@ export default function Hero() {
               variants={fadeUp}
               className="font-mono text-[11px] md:text-[12px] text-muted tracking-[0.3em] uppercase mb-8"
             >
-              Senior Frontend Engineer — React.js · Next.js · TypeScript · AI Integration
+              Frontend AI Engineer — React.js · Next.js · TypeScript · LLM Interfaces
             </motion.p>
 
             <motion.p
@@ -648,7 +648,7 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 2.5 }}
-        className="absolute  sm:bottom-10 left-1/2 -translate-x-1/2"
+        className="hidden lg:block absolute bottom-10 left-1/2 -translate-x-1/2"
       >
         <span className="font-mono text-[10px] text-muted tracking-[0.3em] uppercase">
           Scroll

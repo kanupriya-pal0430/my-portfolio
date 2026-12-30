@@ -8,7 +8,7 @@ export default function Footer() {
           Kanupriya Pal<span className="text-accent">.</span>
         </span>
         <p className="font-mono text-[11px] text-muted">
-          © {new Date().getFullYear()} — Kanupriya Pal | All Right Reserved
+          © {new Date().getFullYear()} — Kanupriya Pal | All Rights Reserved
         </p>
         <div className="flex items-center gap-2">
           <div className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />

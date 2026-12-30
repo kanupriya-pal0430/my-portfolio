@@ -1,6 +1,7 @@
 "use client";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { useState } from "react";
+import MobileMenu from "./MobileMenu";
 
 const links = [
   { href: "#skills", label: "Skills" },
@@ -52,6 +53,7 @@ export default function Navbar() {
         >
           Hire Me
         </a>
+        <MobileMenu />
       </div>
     </motion.nav>
   );

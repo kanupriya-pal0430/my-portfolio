@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Kanupriya Pal | Senior Frontend Engineer (React, Next.js, TypeScript, AI Integration)",
+  title: "Kanupriya Pal | Frontend AI Engineer (React, Next.js, TypeScript, LLM)",
   description:
     "Senior Frontend Engineer with 5+ years building scalable React.js & Next.js applications, now specializing in AI-powered UIs — LLM integration, streaming chat and RAG search. Expert in microfrontends, performance optimization & design systems.",
   keywords: [

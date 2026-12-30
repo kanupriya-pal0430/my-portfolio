@@ -22,7 +22,7 @@ const skillGroups = [
     icon: "✦",
     level: "Hands-on · Project-level",
     skills: [
-      "LLM APIs (OpenAI, Claude, Gemini)",
+      "LLM APIs (OpenAI, Claude)",
       "Streaming (SSE)",
       "Vercel AI SDK",
       "RAG",
