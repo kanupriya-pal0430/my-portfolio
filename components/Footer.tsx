@@ -12,7 +12,7 @@ export default function Footer() {
         </p>
         <div className="flex items-center gap-2">
           <div className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-          <span className="font-mono text-[11px] text-muted">Open to Remote Opportunities</span>
+          <span className="font-mono text-[11px] text-muted">Open to Onsite, Hybrid & Remote</span>
         </div>
       </div>
     </footer>

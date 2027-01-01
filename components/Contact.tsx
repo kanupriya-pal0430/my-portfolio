@@ -40,7 +40,7 @@ export default function Contact() {
   </h2>
 
   <p className="mt-6 max-w-xl font-body text-base text-paper/60 leading-relaxed">
-    I'm open to full-time remote opportunities where I can contribute to building 
+    I'm Open to Onsite, Hybrid & Remote remote opportunities where I can contribute to building 
     scalable, high-performance frontend applications. I enjoy working on product-driven 
     SaaS platforms, focusing on clean architecture, performance optimization, and 
     delivering seamless user experiences.
