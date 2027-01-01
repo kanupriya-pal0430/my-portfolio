@@ -492,7 +492,7 @@ export default function Hero() {
             <motion.div variants={fadeUp} className="mb-4">
               <span className="inline-flex items-center gap-2.5 font-mono text-[11px] text-accent tracking-[0.25em] uppercase border border-accent/30 bg-accent/5 backdrop-blur-sm px-5 py-2.5 rounded-full">
                 <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-                Open to Remote — EST Overlap Available
+                Open to Onsite, Hybrid & Remote
               </span>
             </motion.div>
 
